@@ -1592,6 +1592,178 @@ source-file "/path/to/circadia/ports/tmux/circadia-dark-ember.tmux"
 }
 
 // -------------------------------------------------------------
+// 14. HELIX
+// -------------------------------------------------------------
+function buildHelix() {
+  const outDir = path.join(rootDir, 'ports', 'helix')
+  ensureDir(outDir)
+
+  function generateTheme(mode) {
+    const { ui, syntax, headings } = mode
+    const isDark = mode.type === 'dark'
+
+    const scopes = [
+      ['comment', `"${syntax.comment.hex}"`, null],
+      ['string', `"${syntax.string.hex}"`, null],
+      ['constant', `"${syntax.number.hex}"`, null],
+      ['constant.numeric', `"${syntax.number.hex}"`, null],
+      ['constant.character.escape', `"${syntax.property.hex}"`, null],
+      ['variable', `"${syntax.variable.hex}"`, null],
+      ['variable.other.member', `"${syntax.property.hex}"`, null],
+      ['variable.parameter', `"${syntax.variable.hex}"`, null],
+      ['label', `"${syntax.property.hex}"`, null],
+      ['punctuation', `"${ui.text_muted.hex}"`, null],
+      ['operator', `"${syntax.keyword.hex}"`, null],
+      ['function', `"${syntax.function.hex}"`, null],
+      ['function.macro', `"${syntax.keyword.hex}"`, null],
+      ['tag', `"${syntax.tag.hex}"`, null],
+      ['namespace', `"${syntax.type.hex}"`, null],
+      ['attribute', `"${syntax.property.hex}"`, null],
+      ['type', `"${syntax.type.hex}"`, null],
+      ['constructor', `"${syntax.type.hex}"`, null],
+      ['keyword', `"${syntax.keyword.hex}"`, null],
+      ['special', `"${ui.accent.hex}"`, null],
+    ]
+
+    const markup = [
+      ['markup.heading.1', `{ fg = "${headings.h1.hex}", modifiers = ["bold"] }`],
+      ['markup.heading.2', `{ fg = "${headings.h2.hex}", modifiers = ["bold"] }`],
+      ['markup.heading.3', `{ fg = "${headings.h3.hex}", modifiers = ["bold"] }`],
+      ['markup.heading.4', `{ fg = "${headings.h4.hex}" }`],
+      ['markup.heading.5', `{ fg = "${headings.h5.hex}" }`],
+      ['markup.heading.6', `{ fg = "${headings.h6.hex}" }`],
+      ['markup.bold', `{ modifiers = ["bold"] }`],
+      ['markup.italic', `{ modifiers = ["italic"] }`],
+      ['markup.strikethrough', `{ modifiers = ["crossed_out"] }`],
+      ['markup.link.url', `{ fg = "${ui.accent.hex}", modifiers = ["underlined"] }`],
+      ['markup.link.text', `"${syntax.string.hex}"`],
+      ['markup.raw', `"${syntax.string.hex}"`],
+      ['markup.quote', `"${ui.text_muted.hex}"`],
+    ]
+
+    const uiScopes = [
+      ['ui.background', `{ fg = "${ui.text_primary.hex}", bg = "${ui.bg_canvas.hex}" }`],
+      ['ui.text', `"${ui.text_primary.hex}"`],
+      ['ui.text.focus', `{ fg = "${ui.accent.hex}", modifiers = ["bold"] }`],
+      ['ui.text.inactive', `"${ui.text_faint.hex}"`],
+      ['ui.cursor', `{ fg = "${ui.bg_canvas.hex}", bg = "${ui.accent.hex}" }`],
+      ['ui.cursor.primary', `{ fg = "${ui.bg_canvas.hex}", bg = "${ui.accent.hex}" }`],
+      ['ui.cursor.match', `{ fg = "${ui.accent.hex}", modifiers = ["bold"] }`],
+      ['ui.cursorline.primary', `{ bg = "${ui.bg_surface.hex}" }`],
+      ['ui.selection', `{ bg = "${ui.bg_element.hex}" }`],
+      ['ui.selection.primary', `{ bg = "${ui.bg_element.hex}" }`],
+      ['ui.linenr', `"${ui.text_faint.hex}"`],
+      ['ui.linenr.selected', `{ fg = "${ui.accent.hex}", modifiers = ["bold"] }`],
+      ['ui.gutter', `{ bg = "${ui.bg_canvas.hex}" }`],
+      ['ui.statusline', `{ fg = "${ui.text_muted.hex}", bg = "${ui.bg_surface.hex}" }`],
+      ['ui.statusline.inactive', `{ fg = "${ui.text_faint.hex}", bg = "${ui.bg_surface.hex}" }`],
+      ['ui.statusline.normal', `{ fg = "${ui.bg_canvas.hex}", bg = "${ui.accent.hex}" }`],
+      ['ui.statusline.insert', `{ fg = "${ui.bg_canvas.hex}", bg = "${syntax.string.hex}" }`],
+      ['ui.statusline.select', `{ fg = "${ui.bg_canvas.hex}", bg = "${syntax.function.hex}" }`],
+      ['ui.popup', `{ fg = "${ui.text_primary.hex}", bg = "${ui.bg_surface.hex}" }`],
+      ['ui.window', `{ fg = "${ui.border.hex}" }`],
+      ['ui.help', `{ fg = "${ui.text_primary.hex}", bg = "${ui.bg_surface.hex}" }`],
+      ['ui.menu', `{ fg = "${ui.text_primary.hex}", bg = "${ui.bg_surface.hex}" }`],
+      ['ui.menu.selected', `{ fg = "${ui.text_primary.hex}", bg = "${ui.bg_element.hex}" }`],
+      ['ui.virtual.ruler', `{ bg = "${ui.bg_surface.hex}" }`],
+      ['ui.virtual.whitespace', `"${ui.text_faint.hex}"`],
+      ['ui.virtual.indent-guide', `"${ui.border.hex}"`],
+      ['ui.virtual.inlay-hint', `{ fg = "${ui.text_faint.hex}", bg = "${ui.bg_surface.hex}" }`],
+      ['ui.bufferline', `{ fg = "${ui.text_muted.hex}", bg = "${ui.bg_surface.hex}" }`],
+      ['ui.bufferline.active', `{ fg = "${ui.accent.hex}", bg = "${ui.bg_element.hex}", modifiers = ["bold"] }`],
+    ]
+
+    // Helix has no dedicated error/warning tokens in the spec, so diagnostics
+    // reuse the heading ramp on dark and the syntax ramp on light — both are
+    // AAA against bg_canvas in every mode.
+    const diag = isDark
+      ? { error: headings.h4.hex, warning: syntax.number.hex, info: syntax.keyword.hex, hint: ui.text_muted.hex }
+      : { error: syntax.type.hex, warning: syntax.number.hex, info: syntax.keyword.hex, hint: ui.text_muted.hex }
+
+    const diagnostics = [
+      ['error', `"${diag.error}"`],
+      ['warning', `"${diag.warning}"`],
+      ['info', `"${diag.info}"`],
+      ['hint', `"${diag.hint}"`],
+      ['diagnostic.error', `{ underline = { color = "${diag.error}", style = "curl" } }`],
+      ['diagnostic.warning', `{ underline = { color = "${diag.warning}", style = "curl" } }`],
+      ['diagnostic.info', `{ underline = { color = "${diag.info}", style = "curl" } }`],
+      ['diagnostic.hint', `{ underline = { color = "${diag.hint}", style = "curl" } }`],
+      ['diff.plus', `"${syntax.string.hex}"`],
+      ['diff.minus', `"${diag.error}"`],
+      ['diff.delta', `"${syntax.number.hex}"`],
+    ]
+
+    const render = (rows) =>
+      rows
+        .map(([k, v]) => `"${k}" = ${v}`)
+        .join('\n')
+
+    return [
+      `# Circadia — ${mode.name}`,
+      `# Helix theme (100% Strict WCAG AAA)`,
+      ``,
+      render(uiScopes),
+      ``,
+      render(scopes.map(([k, v]) => [k, v])),
+      ``,
+      render(markup),
+      ``,
+      render(diagnostics),
+      ``,
+    ].join('\n')
+  }
+
+  for (const [modeKey, mode] of Object.entries(spec.modes)) {
+    const filename = `circadia-${modeKey.replace(/_/g, '-')}.toml`
+    fs.writeFileSync(path.join(outDir, filename), generateTheme(mode))
+  }
+
+  fs.copyFileSync(
+    path.join(outDir, 'circadia-light-parchment.toml'),
+    path.join(outDir, 'circadia-light.toml'),
+  )
+  fs.copyFileSync(
+    path.join(outDir, 'circadia-dark-ember.toml'),
+    path.join(outDir, 'circadia-dark.toml'),
+  )
+
+  const readme = `# Circadia for Helix
+
+Themes for [Helix](https://helix-editor.com), generated from \`spec/palette.json\`.
+
+## Install
+
+\`\`\`sh
+mkdir -p ~/.config/helix/themes
+cp circadia-*.toml ~/.config/helix/themes/
+\`\`\`
+
+Then set it in \`~/.config/helix/config.toml\`:
+
+\`\`\`toml
+theme = "circadia-dark-forest"
+\`\`\`
+
+The theme name is the filename without \`.toml\`.
+
+## Flavours
+
+${Object.entries(spec.modes)
+  .map(
+    ([k, m]) =>
+      `- \`circadia-${k.replace(/_/g, '-')}\` — **${m.name}** (\`${m.ui.bg_canvas.hex}\`)`,
+  )
+  .join('\n')}
+
+\`circadia-dark\` and \`circadia-light\` are aliases for \`dark-ember\` and
+\`light-parchment\`, matching the tmux and herdr ports.
+`
+  fs.writeFileSync(path.join(outDir, 'README.md'), readme)
+  console.log('Built helix port')
+}
+
+// -------------------------------------------------------------
 // EXECUTE ALL
 // -------------------------------------------------------------
 console.log('=== Building All Circadia Ports ===')
@@ -1608,4 +1780,5 @@ buildVitepress()
 buildXcode()
 buildZed()
 buildTmux()
-console.log('All 13 ports built successfully!')
+buildHelix()
+console.log('All 14 ports built successfully!')

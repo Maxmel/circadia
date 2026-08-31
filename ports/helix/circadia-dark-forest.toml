@@ -1,0 +1,79 @@
+# Circadia — Dark Focus (Obsidian Pine)
+# Helix theme (100% Strict WCAG AAA)
+
+"ui.background" = { fg = "#c4ccc5", bg = "#131714" }
+"ui.text" = "#c4ccc5"
+"ui.text.focus" = { fg = "#83b384", modifiers = ["bold"] }
+"ui.text.inactive" = "#838d85"
+"ui.cursor" = { fg = "#131714", bg = "#83b384" }
+"ui.cursor.primary" = { fg = "#131714", bg = "#83b384" }
+"ui.cursor.match" = { fg = "#83b384", modifiers = ["bold"] }
+"ui.cursorline.primary" = { bg = "#1a1e1b" }
+"ui.selection" = { bg = "#242a25" }
+"ui.selection.primary" = { bg = "#242a25" }
+"ui.linenr" = "#838d85"
+"ui.linenr.selected" = { fg = "#83b384", modifiers = ["bold"] }
+"ui.gutter" = { bg = "#131714" }
+"ui.statusline" = { fg = "#9fa9a1", bg = "#1a1e1b" }
+"ui.statusline.inactive" = { fg = "#838d85", bg = "#1a1e1b" }
+"ui.statusline.normal" = { fg = "#131714", bg = "#83b384" }
+"ui.statusline.insert" = { fg = "#131714", bg = "#92b87e" }
+"ui.statusline.select" = { fg = "#131714", bg = "#b29ace" }
+"ui.popup" = { fg = "#c4ccc5", bg = "#1a1e1b" }
+"ui.window" = { fg = "#353c36" }
+"ui.help" = { fg = "#c4ccc5", bg = "#1a1e1b" }
+"ui.menu" = { fg = "#c4ccc5", bg = "#1a1e1b" }
+"ui.menu.selected" = { fg = "#c4ccc5", bg = "#242a25" }
+"ui.virtual.ruler" = { bg = "#1a1e1b" }
+"ui.virtual.whitespace" = "#838d85"
+"ui.virtual.indent-guide" = "#353c36"
+"ui.virtual.inlay-hint" = { fg = "#838d85", bg = "#1a1e1b" }
+"ui.bufferline" = { fg = "#9fa9a1", bg = "#1a1e1b" }
+"ui.bufferline.active" = { fg = "#83b384", bg = "#242a25", modifiers = ["bold"] }
+
+"comment" = "#909890"
+"string" = "#92b87e"
+"constant" = "#d19b66"
+"constant.numeric" = "#d19b66"
+"constant.character.escape" = "#d092a9"
+"variable" = "#c4ccc5"
+"variable.other.member" = "#d092a9"
+"variable.parameter" = "#c4ccc5"
+"label" = "#d092a9"
+"punctuation" = "#9fa9a1"
+"operator" = "#6cb0c5"
+"function" = "#b29ace"
+"function.macro" = "#6cb0c5"
+"tag" = "#6cb0c5"
+"namespace" = "#d1aa73"
+"attribute" = "#d092a9"
+"type" = "#d1aa73"
+"constructor" = "#d1aa73"
+"keyword" = "#6cb0c5"
+"special" = "#83b384"
+
+"markup.heading.1" = { fg = "#b8e2c4", modifiers = ["bold"] }
+"markup.heading.2" = { fg = "#9ecfae", modifiers = ["bold"] }
+"markup.heading.3" = { fg = "#83bc97", modifiers = ["bold"] }
+"markup.heading.4" = { fg = "#69a881" }
+"markup.heading.5" = { fg = "#569970" }
+"markup.heading.6" = { fg = "#45875e" }
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "#83b384", modifiers = ["underlined"] }
+"markup.link.text" = "#92b87e"
+"markup.raw" = "#92b87e"
+"markup.quote" = "#9fa9a1"
+
+"error" = "#69a881"
+"warning" = "#d19b66"
+"info" = "#6cb0c5"
+"hint" = "#9fa9a1"
+"diagnostic.error" = { underline = { color = "#69a881", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "#d19b66", style = "curl" } }
+"diagnostic.info" = { underline = { color = "#6cb0c5", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "#9fa9a1", style = "curl" } }
+"diff.plus" = "#92b87e"
+"diff.minus" = "#69a881"
+"diff.delta" = "#d19b66"
