@@ -1,0 +1,26 @@
+# Circadia — Dark Classic (Warm Ember & Espresso)
+# herdr theme (100% Strict WCAG AAA)
+#
+# Paste into ~/.config/herdr/config.toml, then: herdr server reload-config
+# Overrides base-theme tokens, so any [theme] name works underneath.
+# sidebar_bg/active_row_bg/selection_bg require herdr 0.8.2+.
+[theme.custom]
+    accent        = "#e89a49"
+    sidebar_bg    = "#17130f"
+    active_row_bg = "#29241e"
+    selection_bg  = "#1e1a15"
+    panel_bg      = "#17130f"
+    surface0      = "#29241e"
+    surface1      = "#3b342b"
+    surface_dim   = "#1e1a15"
+    overlay0      = "#91887d"
+    overlay1      = "#aba195"
+    text          = "#c9c0b1"
+    subtext0      = "#aba195"
+    mauve         = "#b991db"
+    green         = "#8cbb62"
+    yellow        = "#d99148"
+    red           = "#d9a86e"
+    blue          = "#66abc6"
+    teal          = "#d99148"
+    peach         = "#de88a6"

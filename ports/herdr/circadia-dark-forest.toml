@@ -1,0 +1,26 @@
+# Circadia — Dark Focus (Obsidian Pine)
+# herdr theme (100% Strict WCAG AAA)
+#
+# Paste into ~/.config/herdr/config.toml, then: herdr server reload-config
+# Overrides base-theme tokens, so any [theme] name works underneath.
+# sidebar_bg/active_row_bg/selection_bg require herdr 0.8.2+.
+[theme.custom]
+    accent        = "#83b384"
+    sidebar_bg    = "#131714"
+    active_row_bg = "#242a25"
+    selection_bg  = "#1a1e1b"
+    panel_bg      = "#131714"
+    surface0      = "#242a25"
+    surface1      = "#353c36"
+    surface_dim   = "#1a1e1b"
+    overlay0      = "#838d85"
+    overlay1      = "#9fa9a1"
+    text          = "#c4ccc5"
+    subtext0      = "#9fa9a1"
+    mauve         = "#b29ace"
+    green         = "#92b87e"
+    yellow        = "#d19b66"
+    red           = "#d1aa73"
+    blue          = "#6cb0c5"
+    teal          = "#d19b66"
+    peach         = "#d092a9"
