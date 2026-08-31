@@ -1592,6 +1592,123 @@ source-file "/path/to/circadia/ports/tmux/circadia-dark-ember.tmux"
 }
 
 // -------------------------------------------------------------
+// 14. HERDR
+// -------------------------------------------------------------
+function buildHerdr() {
+  const outDir = path.join(rootDir, 'ports', 'herdr')
+  ensureDir(outDir)
+
+  // sidebar_bg, active_row_bg and selection_bg need herdr 0.8.2+.
+  // accent fills the active tab, which herdr labels in black; light has no
+  // syntax colour bright enough for that, so it uses ui.border.
+  function generateHerdrConfig(modeKey, mode) {
+    const ui = mode.ui
+    const sx = mode.syntax
+    const isDark = mode.type === 'dark'
+
+    const tokens = {
+      accent: isDark ? ui.accent.hex : ui.border.hex,
+      sidebar_bg: ui.bg_canvas.hex,
+      active_row_bg: ui.bg_element.hex,
+      selection_bg: ui.bg_surface.hex,
+      panel_bg: ui.bg_canvas.hex,
+      surface0: ui.bg_element.hex,
+      surface1: ui.border.hex,
+      surface_dim: ui.bg_surface.hex,
+      overlay0: ui.text_faint.hex,
+      overlay1: ui.text_muted.hex,
+      text: ui.text_primary.hex,
+      subtext0: ui.text_muted.hex,
+      mauve: sx.function.hex,
+      green: sx.string.hex,
+      yellow: sx.number.hex,
+      red: sx.type.hex,
+      blue: sx.keyword.hex,
+      teal: sx.number.hex,
+      peach: sx.property ? sx.property.hex : sx.tag.hex,
+    }
+
+    const width = Math.max(...Object.keys(tokens).map((k) => k.length))
+    const rows = Object.entries(tokens)
+      .map(([k, v]) => `    ${k.padEnd(width)} = "${v}"`)
+      .join('\n')
+
+    return [
+      `# Circadia — ${mode.name}`,
+      `# herdr theme (100% Strict WCAG AAA)`,
+      `#`,
+      `# Paste into ~/.config/herdr/config.toml, then: herdr server reload-config`,
+      `# Overrides base-theme tokens, so any [theme] name works underneath.`,
+      `# sidebar_bg/active_row_bg/selection_bg require herdr 0.8.2+.`,
+      `[theme.custom]`,
+      rows,
+      ``,
+    ].join('\n')
+  }
+
+  for (const [modeKey, mode] of Object.entries(spec.modes)) {
+    const filename = `circadia-${modeKey.replace(/_/g, '-')}.toml`
+    fs.writeFileSync(
+      path.join(outDir, filename),
+      generateHerdrConfig(modeKey, mode),
+    )
+  }
+
+  fs.copyFileSync(
+    path.join(outDir, 'circadia-light-parchment.toml'),
+    path.join(outDir, 'circadia-light.toml'),
+  )
+  fs.copyFileSync(
+    path.join(outDir, 'circadia-dark-ember.toml'),
+    path.join(outDir, 'circadia-dark.toml'),
+  )
+
+  const readme = `# Circadia for herdr
+
+[herdr](https://herdr.dev) is a terminal workspace manager for AI coding agents.
+
+## Flavours
+
+* **\`light-parchment\`**: ☀️ Warm Parchment (Daylight Reading)
+* **\`dark-ember\`**: ☕ Dark Classic — Warm Ember & Espresso
+* **\`dark-plum\`**: 🍇 Dark Modern — Plum Noir
+* **\`dark-forest\`**: 🌲 Dark Focus — Obsidian Pine
+
+## Install
+
+Copy the \`[theme.custom]\` block from your chosen flavour into
+\`~/.config/herdr/config.toml\`, then reload:
+
+\`\`\`sh
+herdr server reload-config
+\`\`\`
+
+\`[theme.custom]\` overrides individual tokens, so leave \`[theme] name\` at
+whatever you already use — \`"terminal"\` inherits the surrounding terminal
+palette, which pairs with the \`iterm2\`/\`kitty\`/\`alacritty\` ports.
+
+## Requirements
+
+\`sidebar_bg\`, \`active_row_bg\` and \`selection_bg\` need **herdr 0.8.2+**.
+Earlier versions report them via \`herdr config check\` and ignore them, which
+leaves the active Space row inheriting the terminal's bright-black — a text
+tone, and far too light for a filled row.
+
+## Notes
+
+\`accent\` fills the active tab, which herdr labels in black. Dark flavours use
+\`ui.accent\`; light uses \`ui.border\`, since every light-mode syntax colour is
+a foreground tone too dark to carry a black label.
+
+ANSI-mapped tokens follow what the \`alacritty\`/\`kitty\` ports emit, so a
+herdr pane agrees with the terminal beneath it — not \`spec/token-map.md\`
+section 4, whose Day/Night table predates the four modes.
+`
+  fs.writeFileSync(path.join(outDir, 'README.md'), readme)
+  console.log('Built herdr port')
+}
+
+// -------------------------------------------------------------
 // EXECUTE ALL
 // -------------------------------------------------------------
 console.log('=== Building All Circadia Ports ===')
@@ -1608,4 +1725,5 @@ buildVitepress()
 buildXcode()
 buildZed()
 buildTmux()
-console.log('All 13 ports built successfully!')
+buildHerdr()
+console.log('All 14 ports built successfully!')

@@ -1,0 +1,26 @@
+# Circadia — Warm Parchment
+# herdr theme (100% Strict WCAG AAA)
+#
+# Paste into ~/.config/herdr/config.toml, then: herdr server reload-config
+# Overrides base-theme tokens, so any [theme] name works underneath.
+# sidebar_bg/active_row_bg/selection_bg require herdr 0.8.2+.
+[theme.custom]
+    accent        = "#d7cdb7"
+    sidebar_bg    = "#f7f2e6"
+    active_row_bg = "#e5dcc6"
+    selection_bg  = "#eee7d6"
+    panel_bg      = "#f7f2e6"
+    surface0      = "#e5dcc6"
+    surface1      = "#d7cdb7"
+    surface_dim   = "#eee7d6"
+    overlay0      = "#43505c"
+    overlay1      = "#46535f"
+    text          = "#28323a"
+    subtext0      = "#46535f"
+    mauve         = "#7a1f7a"
+    green         = "#005f2f"
+    yellow        = "#095b62"
+    red           = "#843900"
+    blue          = "#0048b3"
+    teal          = "#095b62"
+    peach         = "#4b1fa3"

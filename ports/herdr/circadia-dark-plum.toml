@@ -1,0 +1,26 @@
+# Circadia — Dark Modern (Plum Noir)
+# herdr theme (100% Strict WCAG AAA)
+#
+# Paste into ~/.config/herdr/config.toml, then: herdr server reload-config
+# Overrides base-theme tokens, so any [theme] name works underneath.
+# sidebar_bg/active_row_bg/selection_bg require herdr 0.8.2+.
+[theme.custom]
+    accent        = "#cf8aa4"
+    sidebar_bg    = "#140e12"
+    active_row_bg = "#261e23"
+    selection_bg  = "#1b1419"
+    panel_bg      = "#140e12"
+    surface0      = "#261e23"
+    surface1      = "#3d3039"
+    surface_dim   = "#1b1419"
+    overlay0      = "#9a8b96"
+    overlay1      = "#b4a3af"
+    text          = "#d8c8d2"
+    subtext0      = "#b4a3af"
+    mauve         = "#b695cf"
+    green         = "#96b77b"
+    yellow        = "#d49969"
+    red           = "#daa97a"
+    blue          = "#75acd2"
+    teal          = "#d49969"
+    peach         = "#d38da4"
