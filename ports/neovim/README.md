@@ -1,76 +1,38 @@
 # Circadia for Neovim
 
-Perceptually uniform, low-strain colorscheme engineered for continuous focus in Neovim.
+Perceptually uniform, low-strain colorscheme engineered for continuous focus.
+Generated from `spec/palette.json`.
 
-- **Circadia Dark** (`circadia-dark`): Warm Ember & Espresso
-- **Circadia Light** (`circadia-light`): Warm Parchment
+## Flavours
 
----
+- `circadia-light-parchment` — **Warm Parchment** (`#f7f2e6`)
+- `circadia-dark-ember` — **Dark Classic (Warm Ember & Espresso)** (`#17130f`)
+- `circadia-dark-plum` — **Dark Modern (Plum Noir)** (`#140e12`)
+- `circadia-dark-forest` — **Dark Focus (Obsidian Pine)** (`#131714`)
 
-## Installation
+`circadia-dark` and `circadia-light` are aliases for `dark-ember` and
+`light-parchment`. Plain `circadia` follows `vim.g.circadia_mode`, falling
+back to `vim.o.background`.
 
-### LazyVim
+## Install
 
-Add the following plugin spec to your LazyVim configuration (e.g. `lua/plugins/colorscheme.lua` or `lua/plugins/circadia.lua`):
+The port lives in `ports/neovim`, so put that directory on the runtimepath.
+No `setup()` call is needed — `:colorscheme` is enough.
+
+### vim.pack (Neovim 0.12+)
 
 ```lua
-return {
-  {
-    "tanmaymanojgandhi/circadia",
-    lazy = false,
-    priority = 1000,
-    init = function(plugin)
-      local port_path = vim.fs.joinpath(plugin.dir, "ports", "neovim")
-      local lua_path = vim.fs.joinpath(port_path, "lua", "?.lua")
-      local lua_init = vim.fs.joinpath(port_path, "lua", "?", "init.lua")
+vim.pack.add({ "https://github.com/tanmaymanojgandhi/circadia" })
 
-      -- Register Lua paths
-      package.path = package.path .. ";" .. lua_path .. ";" .. lua_init
+-- vim.pack puts the repo root on the runtimepath; the port is a subdirectory.
+vim.opt.rtp:prepend(
+  vim.fs.joinpath(vim.fn.stdpath("data"), "site/pack/core/opt/circadia/ports/neovim")
+)
 
-      -- Directory to expose colorschemes to Neovim's picker
-      local colors_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "circadia_colors", "colors")
-      vim.fn.mkdir(colors_dir, "p")
-
-      local variants = {
-        ["circadia-dark"] = [[
-          vim.o.background = "dark"
-          require("circadia").setup()
-        ]],
-        ["circadia-light"] = [[
-          vim.o.background = "light"
-          require("circadia").setup()
-        ]],
-      }
-
-      for name, code in pairs(variants) do
-        local file = vim.fs.joinpath(colors_dir, name .. ".lua")
-        local f = io.open(file, "w")
-        if f then
-          f:write(code)
-          f:close()
-        end
-      end
-
-      -- Add directory to runtime path
-      vim.opt.rtp:prepend(vim.fs.joinpath(vim.fn.stdpath("data"), "circadia_colors"))
-    end,
-  },
-
-  {
-    "LazyVim/LazyVim",
-    opts = {
-      -- Default to either variant ("circadia-dark" or "circadia-light")
-      colorscheme = "circadia-dark",
-    },
-  },
-}
+vim.cmd.colorscheme("circadia-dark-forest")
 ```
 
----
-
-### Standalone `lazy.nvim`
-
-If you are using `lazy.nvim` without LazyVim:
+### lazy.nvim
 
 ```lua
 {
@@ -78,62 +40,36 @@ If you are using `lazy.nvim` without LazyVim:
   lazy = false,
   priority = 1000,
   init = function(plugin)
-    local port_path = vim.fs.joinpath(plugin.dir, "ports", "neovim")
-    local lua_path = vim.fs.joinpath(port_path, "lua", "?.lua")
-    local lua_init = vim.fs.joinpath(port_path, "lua", "?", "init.lua")
-
-    package.path = package.path .. ";" .. lua_path .. ";" .. lua_init
-
-    local colors_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "circadia_colors", "colors")
-    vim.fn.mkdir(colors_dir, "p")
-
-    local variants = {
-      ["circadia-dark"] = [[
-        vim.o.background = "dark"
-        require("circadia").setup()
-      ]],
-      ["circadia-light"] = [[
-        vim.o.background = "light"
-        require("circadia").setup()
-      ]],
-    }
-
-    for name, code in pairs(variants) do
-      local file = vim.fs.joinpath(colors_dir, name .. ".lua")
-      local f = io.open(file, "w")
-      if f then
-        f:write(code)
-        f:close()
-      end
-    end
-
-    vim.opt.rtp:prepend(vim.fs.joinpath(vim.fn.stdpath("data"), "circadia_colors"))
+    vim.opt.rtp:prepend(plugin.dir .. "/ports/neovim")
   end,
   config = function()
-    vim.cmd.colorscheme("circadia-dark") -- or "circadia-light"
+    vim.cmd.colorscheme("circadia-dark-forest")
   end,
 }
 ```
 
----
+### Manual
 
-## Usage & Switching Themes
-
-Once installed, you can switch between themes using standard Neovim commands or through your picker (e.g. Telescope / Snacks):
+```sh
+cp -r ports/neovim/colors ports/neovim/lua ~/.config/nvim/
+```
 
 ```vim
-:colorscheme circadia-dark
-:colorscheme circadia-light
+colorscheme circadia-dark-forest
 ```
 
-Or programmatically in Lua:
+## Switching flavours
 
 ```lua
--- Apply dark mode
-vim.o.background = "dark"
-require("circadia").setup({ mode = "dark" })
-
--- Apply light mode
-vim.o.background = "light"
-require("circadia").setup({ mode = "light" })
+vim.cmd.colorscheme("circadia-dark-plum")
 ```
+
+Or pick the flavour up front and use the generic name:
+
+```lua
+vim.g.circadia_mode = "dark_plum"
+vim.cmd.colorscheme("circadia")
+```
+
+`require("circadia").setup({ mode = "dark_plum" })` remains available for
+back-compatibility.
