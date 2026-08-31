@@ -367,44 +367,46 @@ function buildIterm2() {
   const outDir = path.join(rootDir, 'ports', 'iterm2')
   ensureDir(outDir)
 
-  function generatePlist(modeName, ui, syntax, headings, isDark) {
-    const ansi = isDark
-      ? [
-          ui.bg_element.hex, // 0: Black
-          headings.h4.hex, // 1: Red (#db8935)
-          syntax.string.hex, // 2: Green (#a7db76)
-          syntax.number.hex, // 3: Yellow (#f6a84d)
-          syntax.function.hex, // 4: Blue (#89c8e4)
-          syntax.keyword.hex, // 5: Magenta (#e59de8)
-          syntax.type.hex, // 6: Cyan (#f1be85)
-          ui.text_primary.hex, // 7: White (#eae3d8)
-          ui.text_faint.hex, // 8: Bright Black (#92887d)
-          headings.h3.hex, // 9: Bright Red (#ea9d49)
-          syntax.string.hex, // 10: Bright Green (#a7db76)
-          headings.h1.hex, // 11: Bright Yellow (#f8c88f)
-          syntax.function.hex, // 12: Bright Blue (#89c8e4)
-          syntax.keyword.hex, // 13: Bright Magenta (#e59de8)
-          syntax.type.hex, // 14: Bright Cyan (#f1be85)
-          '#ffffff', // 15: Bright White
-        ]
-      : [
-          ui.bg_element.hex, // 0: Black (#e2d8c3)
-          syntax.number.hex, // 1: Red (#8d4400)
-          syntax.string.hex, // 2: Green (#1e6822)
-          headings.h4.hex, // 3: Yellow (#236bb5)
-          syntax.function.hex, // 4: Blue (#165084)
-          syntax.keyword.hex, // 5: Magenta (#6b1d8f)
-          syntax.type.hex, // 6: Cyan (#00677f)
-          ui.text_primary.hex, // 7: White (#28323a)
-          ui.text_faint.hex, // 8: Bright Black (#5f6d7a)
-          syntax.number.hex, // 9: Bright Red (#8d4400)
-          syntax.string.hex, // 10: Bright Green (#1e6822)
-          ui.accent.hex, // 11: Bright Yellow (#195697)
-          headings.h3.hex, // 12: Bright Blue (#1c60a2)
-          syntax.keyword.hex, // 13: Bright Magenta (#6b1d8f)
-          syntax.type.hex, // 14: Bright Cyan (#00677f)
-          ui.text_primary.hex, // 15: Bright White (#28323a)
-        ]
+  function generatePlist(mode) {
+    const { ui, syntax, headings } = mode
+    const ansi =
+      mode.type === 'dark'
+        ? [
+            ui.bg_element.hex, // 0: Black
+            headings.h4.hex, // 1: Red
+            syntax.string.hex, // 2: Green
+            syntax.number.hex, // 3: Yellow
+            syntax.function.hex, // 4: Blue
+            syntax.keyword.hex, // 5: Magenta
+            syntax.type.hex, // 6: Cyan
+            ui.text_primary.hex, // 7: White
+            ui.text_faint.hex, // 8: Bright Black
+            headings.h3.hex, // 9: Bright Red
+            syntax.string.hex, // 10: Bright Green
+            headings.h1.hex, // 11: Bright Yellow
+            syntax.function.hex, // 12: Bright Blue
+            syntax.keyword.hex, // 13: Bright Magenta
+            syntax.type.hex, // 14: Bright Cyan
+            '#ffffff', // 15: Bright White
+          ]
+        : [
+            ui.bg_element.hex, // 0: Black
+            syntax.number.hex, // 1: Red
+            syntax.string.hex, // 2: Green
+            headings.h4.hex, // 3: Yellow
+            syntax.function.hex, // 4: Blue
+            syntax.keyword.hex, // 5: Magenta
+            syntax.type.hex, // 6: Cyan
+            ui.text_primary.hex, // 7: White
+            ui.text_faint.hex, // 8: Bright Black
+            syntax.number.hex, // 9: Bright Red
+            syntax.string.hex, // 10: Bright Green
+            ui.accent.hex, // 11: Bright Yellow
+            headings.h3.hex, // 12: Bright Blue
+            syntax.keyword.hex, // 13: Bright Magenta
+            syntax.type.hex, // 14: Bright Cyan
+            ui.text_primary.hex, // 15: Bright White
+          ]
 
     function colorDict(hex) {
       const [r, g, b] = hexToRgbFloat(hex)
@@ -445,28 +447,52 @@ function buildIterm2() {
     return xml
   }
 
+  // iTerm2 names the imported preset after the file, so these read as
+  // "Circadia Dark Forest" in Color Presets.
+  const presetNames = {
+    light_parchment: 'Circadia Light Parchment',
+    dark_ember: 'Circadia Dark Ember',
+    dark_plum: 'Circadia Dark Plum',
+    dark_forest: 'Circadia Dark Forest',
+  }
+
+  for (const [modeKey, mode] of Object.entries(spec.modes)) {
+    const name = presetNames[modeKey] || `Circadia ${mode.name}`
+    fs.writeFileSync(
+      path.join(outDir, `${name}.itermcolors`),
+      generatePlist(mode),
+    )
+  }
+
   fs.writeFileSync(
     path.join(outDir, 'Circadia Dark.itermcolors'),
-    generatePlist('dark', dark.ui, dark.syntax, dark.headings, true),
+    generatePlist(dark),
   )
   fs.writeFileSync(
     path.join(outDir, 'Circadia Light.itermcolors'),
-    generatePlist('light', light.ui, light.syntax, light.headings, false),
+    generatePlist(light),
   )
 
   const readme = `# Circadia for iTerm2
 
 Circadian terminal color schemes for iTerm2 on macOS.
 
-- **Circadia Dark** (\`Circadia Dark.itermcolors\`): Warm Ember & Espresso
-- **Circadia Light** (\`Circadia Light.itermcolors\`): Warm Parchment
+${Object.entries(spec.modes)
+  .map(
+    ([k, m]) =>
+      `- **${presetNames[k]}** (\`${presetNames[k]}.itermcolors\`): ${m.name}`,
+  )
+  .join('\n')}
+
+\`Circadia Dark.itermcolors\` and \`Circadia Light.itermcolors\` are aliases for
+Dark Ember and Light Parchment.
 
 ## Installation
 
 1. Open iTerm2.
 2. Go to **Preferences → Profiles → Colors**.
 3. In the bottom-right corner, click **Color Presets... → Import...**.
-4. Select \`Circadia Dark.itermcolors\` or \`Circadia Light.itermcolors\`.
+4. Select the \`.itermcolors\` file for the flavour you want.
 5. Select the imported preset from the **Color Presets...** list.
 `
   fs.writeFileSync(path.join(outDir, 'README.md'), readme)
