@@ -1,0 +1,63 @@
+# Circadia — Dark Classic (Warm Ember & Espresso)
+# WezTerm colour scheme (100% Strict WCAG AAA)
+
+[colors]
+background = "#17130f"
+foreground = "#c9c0b1"
+
+cursor_bg = "#e89a49"
+cursor_fg = "#17130f"
+cursor_border = "#e89a49"
+
+selection_bg = "#29241e"
+selection_fg = "#c9c0b1"
+
+scrollbar_thumb = "#3b342b"
+split = "#3b342b"
+compose_cursor = "#e89a49"
+
+# Visual bell fades the background to this colour. Kept at the surface
+# lift rather than the accent: a harsh flash works against the theme.
+visual_bell = "#29241e"
+
+copy_mode_active_highlight_bg = { Color = "#e89a49" }
+copy_mode_active_highlight_fg = { Color = "#17130f" }
+copy_mode_inactive_highlight_bg = { Color = "#29241e" }
+copy_mode_inactive_highlight_fg = { Color = "#c9c0b1" }
+
+quick_select_label_bg = { Color = "#e89a49" }
+quick_select_label_fg = { Color = "#17130f" }
+quick_select_match_bg = { Color = "#29241e" }
+quick_select_match_fg = { Color = "#c9c0b1" }
+
+ansi = ["#17130f", "#d9a86e", "#8cbb62", "#d99148", "#66abc6", "#b991db", "#de88a6", "#c9c0b1"]
+brights = ["#91887d", "#ea9d49", "#8cbb62", "#f8c88f", "#66abc6", "#b991db", "#de88a6", "#c9c0b1"]
+
+[colors.tab_bar]
+background = "#17130f"
+inactive_tab_edge = "#3b342b"
+
+[colors.tab_bar.active_tab]
+bg_color = "#29241e"
+fg_color = "#e89a49"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#1e1a15"
+fg_color = "#aba195"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#29241e"
+fg_color = "#c9c0b1"
+
+[colors.tab_bar.new_tab]
+bg_color = "#1e1a15"
+fg_color = "#91887d"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#29241e"
+fg_color = "#c9c0b1"
+
+[metadata]
+name = "Circadia Dark Classic (Warm Ember & Espresso)"
+origin_url = "https://github.com/tanmaymanojgandhi/circadia"

@@ -1592,6 +1592,146 @@ source-file "/path/to/circadia/ports/tmux/circadia-dark-ember.tmux"
 }
 
 // -------------------------------------------------------------
+// 14. WEZTERM
+// -------------------------------------------------------------
+function buildWezterm() {
+  const outDir = path.join(rootDir, 'ports', 'wezterm')
+  ensureDir(outDir)
+
+  // Mirrors the alacritty/kitty ports so a pane agrees with the terminal
+  // beneath it. Slot 6 deviates: those ports map cyan to syntax.number, which
+  // is byte-identical to yellow.
+  function ansiFor(mode) {
+    const { ui, syntax, headings } = mode
+    return [
+      mode.type === 'dark' ? ui.bg_canvas.hex : ui.bg_element.hex, // 0: Black
+      syntax.type.hex, // 1: Red
+      syntax.string.hex, // 2: Green
+      syntax.number.hex, // 3: Yellow
+      syntax.keyword.hex, // 4: Blue
+      syntax.function.hex, // 5: Magenta
+      syntax.property.hex, // 6: Cyan
+      ui.text_primary.hex, // 7: White
+      ui.text_faint.hex, // 8: Bright Black
+      headings.h3.hex, // 9: Bright Red
+      syntax.string.hex, // 10: Bright Green
+      headings.h1.hex, // 11: Bright Yellow
+      syntax.keyword.hex, // 12: Bright Blue
+      syntax.function.hex, // 13: Bright Magenta
+      syntax.property.hex, // 14: Bright Cyan
+      ui.text_primary.hex, // 15: Bright White
+    ]
+  }
+
+  function generateScheme(mode) {
+    const ui = mode.ui
+    const a = ansiFor(mode)
+    const quote = (arr) => arr.map((h) => `"${h}"`).join(', ')
+    return [
+      `# Circadia — ${mode.name}`,
+      `# WezTerm colour scheme (100% Strict WCAG AAA)`,
+      ``,
+      `[colors]`,
+      `background = "${ui.bg_canvas.hex}"`,
+      `foreground = "${ui.text_primary.hex}"`,
+      ``,
+      `cursor_bg = "${ui.accent.hex}"`,
+      `cursor_fg = "${ui.bg_canvas.hex}"`,
+      `cursor_border = "${ui.accent.hex}"`,
+      ``,
+      `selection_bg = "${ui.bg_element.hex}"`,
+      `selection_fg = "${ui.text_primary.hex}"`,
+      ``,
+      `scrollbar_thumb = "${ui.border.hex}"`,
+      `split = "${ui.border.hex}"`,
+      `compose_cursor = "${ui.accent.hex}"`,
+      ``,
+      `# Visual bell fades the background to this colour. Kept at the surface`,
+      `# lift rather than the accent: a harsh flash works against the theme.`,
+      `visual_bell = "${ui.bg_element.hex}"`,
+      ``,
+      `copy_mode_active_highlight_bg = { Color = "${ui.accent.hex}" }`,
+      `copy_mode_active_highlight_fg = { Color = "${ui.bg_canvas.hex}" }`,
+      `copy_mode_inactive_highlight_bg = { Color = "${ui.bg_element.hex}" }`,
+      `copy_mode_inactive_highlight_fg = { Color = "${ui.text_primary.hex}" }`,
+      ``,
+      `quick_select_label_bg = { Color = "${ui.accent.hex}" }`,
+      `quick_select_label_fg = { Color = "${ui.bg_canvas.hex}" }`,
+      `quick_select_match_bg = { Color = "${ui.bg_element.hex}" }`,
+      `quick_select_match_fg = { Color = "${ui.text_primary.hex}" }`,
+      ``,
+      `ansi = [${quote(a.slice(0, 8))}]`,
+      `brights = [${quote(a.slice(8, 16))}]`,
+      ``,
+      `[colors.tab_bar]`,
+      `background = "${ui.bg_canvas.hex}"`,
+      `inactive_tab_edge = "${ui.border.hex}"`,
+      ``,
+      `[colors.tab_bar.active_tab]`,
+      `bg_color = "${ui.bg_element.hex}"`,
+      `fg_color = "${ui.accent.hex}"`,
+      `intensity = "Bold"`,
+      ``,
+      `[colors.tab_bar.inactive_tab]`,
+      `bg_color = "${ui.bg_surface.hex}"`,
+      `fg_color = "${ui.text_muted.hex}"`,
+      ``,
+      `[colors.tab_bar.inactive_tab_hover]`,
+      `bg_color = "${ui.bg_element.hex}"`,
+      `fg_color = "${ui.text_primary.hex}"`,
+      ``,
+      `[colors.tab_bar.new_tab]`,
+      `bg_color = "${ui.bg_surface.hex}"`,
+      `fg_color = "${ui.text_faint.hex}"`,
+      ``,
+      `[colors.tab_bar.new_tab_hover]`,
+      `bg_color = "${ui.bg_element.hex}"`,
+      `fg_color = "${ui.text_primary.hex}"`,
+      ``,
+      `[metadata]`,
+      `name = "Circadia ${mode.name}"`,
+      `origin_url = "https://github.com/tanmaymanojgandhi/circadia"`,
+      ``,
+    ].join('\n')
+  }
+
+  for (const [modeKey, mode] of Object.entries(spec.modes)) {
+    const filename = `circadia-${modeKey.replace(/_/g, "-")}.toml`
+    fs.writeFileSync(path.join(outDir, filename), generateScheme(mode))
+  }
+
+  const readme = `# Circadia for WezTerm
+
+Colour schemes for [WezTerm](https://wezterm.org), generated from \`spec/palette.json\`.
+
+## Install
+
+Copy the schemes into WezTerm's colour directory:
+
+\`\`\`sh
+mkdir -p ~/.config/wezterm/colors
+cp circadia-*.toml ~/.config/wezterm/colors/
+\`\`\`
+
+Then select one in \`~/.config/wezterm/wezterm.lua\`:
+
+\`\`\`lua
+config.color_scheme = 'Circadia ${forest.name}'
+\`\`\`
+
+WezTerm reads the scheme name from the \`[metadata]\` block, not the filename.
+
+## Modes
+
+${Object.entries(spec.modes)
+  .map(([k, m]) => `- \`circadia-${k.replace(/_/g, "-")}.toml\` — **Circadia ${m.name}** (\`${m.ui.bg_canvas.hex}\`)`)
+  .join('\n')}
+`
+  fs.writeFileSync(path.join(outDir, 'README.md'), readme)
+  console.log('Built wezterm port')
+}
+
+// -------------------------------------------------------------
 // EXECUTE ALL
 // -------------------------------------------------------------
 console.log('=== Building All Circadia Ports ===')
@@ -1608,4 +1748,5 @@ buildVitepress()
 buildXcode()
 buildZed()
 buildTmux()
-console.log('All 13 ports built successfully!')
+buildWezterm()
+console.log('All 14 ports built successfully!')

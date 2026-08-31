@@ -1,0 +1,63 @@
+# Circadia — Dark Focus (Obsidian Pine)
+# WezTerm colour scheme (100% Strict WCAG AAA)
+
+[colors]
+background = "#131714"
+foreground = "#c4ccc5"
+
+cursor_bg = "#83b384"
+cursor_fg = "#131714"
+cursor_border = "#83b384"
+
+selection_bg = "#242a25"
+selection_fg = "#c4ccc5"
+
+scrollbar_thumb = "#353c36"
+split = "#353c36"
+compose_cursor = "#83b384"
+
+# Visual bell fades the background to this colour. Kept at the surface
+# lift rather than the accent: a harsh flash works against the theme.
+visual_bell = "#242a25"
+
+copy_mode_active_highlight_bg = { Color = "#83b384" }
+copy_mode_active_highlight_fg = { Color = "#131714" }
+copy_mode_inactive_highlight_bg = { Color = "#242a25" }
+copy_mode_inactive_highlight_fg = { Color = "#c4ccc5" }
+
+quick_select_label_bg = { Color = "#83b384" }
+quick_select_label_fg = { Color = "#131714" }
+quick_select_match_bg = { Color = "#242a25" }
+quick_select_match_fg = { Color = "#c4ccc5" }
+
+ansi = ["#131714", "#d1aa73", "#92b87e", "#d19b66", "#6cb0c5", "#b29ace", "#d092a9", "#c4ccc5"]
+brights = ["#838d85", "#83bc97", "#92b87e", "#b8e2c4", "#6cb0c5", "#b29ace", "#d092a9", "#c4ccc5"]
+
+[colors.tab_bar]
+background = "#131714"
+inactive_tab_edge = "#353c36"
+
+[colors.tab_bar.active_tab]
+bg_color = "#242a25"
+fg_color = "#83b384"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#1a1e1b"
+fg_color = "#9fa9a1"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#242a25"
+fg_color = "#c4ccc5"
+
+[colors.tab_bar.new_tab]
+bg_color = "#1a1e1b"
+fg_color = "#838d85"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#242a25"
+fg_color = "#c4ccc5"
+
+[metadata]
+name = "Circadia Dark Focus (Obsidian Pine)"
+origin_url = "https://github.com/tanmaymanojgandhi/circadia"

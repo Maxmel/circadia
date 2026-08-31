@@ -1,0 +1,63 @@
+# Circadia — Warm Parchment
+# WezTerm colour scheme (100% Strict WCAG AAA)
+
+[colors]
+background = "#f7f2e6"
+foreground = "#28323a"
+
+cursor_bg = "#0048b3"
+cursor_fg = "#f7f2e6"
+cursor_border = "#0048b3"
+
+selection_bg = "#e5dcc6"
+selection_fg = "#28323a"
+
+scrollbar_thumb = "#d7cdb7"
+split = "#d7cdb7"
+compose_cursor = "#0048b3"
+
+# Visual bell fades the background to this colour. Kept at the surface
+# lift rather than the accent: a harsh flash works against the theme.
+visual_bell = "#e5dcc6"
+
+copy_mode_active_highlight_bg = { Color = "#0048b3" }
+copy_mode_active_highlight_fg = { Color = "#f7f2e6" }
+copy_mode_inactive_highlight_bg = { Color = "#e5dcc6" }
+copy_mode_inactive_highlight_fg = { Color = "#28323a" }
+
+quick_select_label_bg = { Color = "#0048b3" }
+quick_select_label_fg = { Color = "#f7f2e6" }
+quick_select_match_bg = { Color = "#e5dcc6" }
+quick_select_match_fg = { Color = "#28323a" }
+
+ansi = ["#e5dcc6", "#843900", "#005f2f", "#095b62", "#0048b3", "#7a1f7a", "#4b1fa3", "#28323a"]
+brights = ["#43505c", "#1c60a2", "#005f2f", "#1c4470", "#0048b3", "#7a1f7a", "#4b1fa3", "#28323a"]
+
+[colors.tab_bar]
+background = "#f7f2e6"
+inactive_tab_edge = "#d7cdb7"
+
+[colors.tab_bar.active_tab]
+bg_color = "#e5dcc6"
+fg_color = "#0048b3"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#eee7d6"
+fg_color = "#46535f"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#e5dcc6"
+fg_color = "#28323a"
+
+[colors.tab_bar.new_tab]
+bg_color = "#eee7d6"
+fg_color = "#43505c"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#e5dcc6"
+fg_color = "#28323a"
+
+[metadata]
+name = "Circadia Warm Parchment"
+origin_url = "https://github.com/tanmaymanojgandhi/circadia"
